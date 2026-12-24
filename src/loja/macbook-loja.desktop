@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Feira
+X-Pomar-Nome=appstore
+GenericName=Loja de apps
+Comment=Encontre, instale e atualize apps
+Exec=macbook-loja %u
+Icon=org.kde.discover
+Categories=System;PackageManager;
+MimeType=x-scheme-handler/appstream;
+StartupWMClass=macbook-loja
+Keywords=loja;apps;instalar;programas;atualizar;discover;
