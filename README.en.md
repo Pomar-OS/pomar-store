@@ -1,12 +1,12 @@
 [🇧🇷 Português](README.md) · 🇺🇸 English
 
-# Pomar Market
+# Pomar Store
 
 The app store: featured apps, categories, search, app pages with screenshots and Get/Open/Update, on top of the official Ubuntu catalog.
 
-Part of **[Pomar OS](https://github.com/Pomar-OS/pomar-os)**, which brings the Mac way of working to any computer running Ubuntu 24.04, especially old Macs. Development happens in `pomar-os`; this repository is a copy synced on every release, for anyone who wants to study or reuse just this program. The interface is in Brazilian Portuguese (in Pomar OS this app is called **Feira**).
+Part of **[Pomar OS](https://github.com/Pomar-OS/pomar-os)**, which brings the Mac way of working to any computer running Ubuntu 24.04, especially old Macs. Development happens in `pomar-os`; this repository is a copy synced on every release, for anyone who wants to study or reuse just this program. The interface is in Brazilian Portuguese (in Pomar OS this app is called **Loja**).
 
-![Market](https://raw.githubusercontent.com/Pomar-OS/pomar-os/main/docs/imagens/feira.webp)
+![Store](https://raw.githubusercontent.com/Pomar-OS/pomar-os/main/docs/imagens/loja.webp)
 
 ## What it does
 

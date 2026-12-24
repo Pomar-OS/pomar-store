@@ -1,15 +1,15 @@
 [🇧🇷 Português](README.md) · 🇺🇸 English
 
-# Feira: app store (macbook-loja)
+# Loja: app store (macbook-loja)
 
-An app store in the style of the macOS store, for Ubuntu 24.04 with KDE Plasma 5. *Feira* means "market" in
+An app store in the style of the macOS store, for Ubuntu 24.04 with KDE Plasma 5. *Loja* means "store" in
 Portuguese; the interface is in Brazilian Portuguese.
 It is part of [Pomar OS](../../../../README.en.md), but it also works on its own.
 
-![Feira: the Descobrir (Discover) showcase](../../../../docs/imagens/feira.webp)
+![Loja: the Descobrir (Discover) showcase](../../../../docs/imagens/loja.webp)
 
 ## What it does
-| In the Mac store | In Feira |
+| In the Mac store | In Loja |
 |---|---|
 | Sidebar with search, Discover, Create, Work, Play, Develop, Categories, Updates | The same, with icons in the accent color and the number of pending updates |
 | Showcase with banners and lists | Gradient banners (Krita, Kdenlive), "Apps essenciais" (essential apps) and one list per section, with "Ver Tudo" (See All) |
@@ -47,7 +47,7 @@ atualizáveis* = installed / upgradable, *fila* = queue, *Janela* = window, *bar
 - **Screenshots:** downloaded from `appstream.ubuntu.com` and kept in `~/.cache/macbook-loja/imagens/`.
 - **Installing:** runs `pkcon install|remove|update --noninteractive --plain`, with `LANG=C`. Progress comes from
   the `Status:` and `Percentage:` lines: downloading is 0–50%, installing is 50–100%. The password is requested by
-  the session's polkit agent, so the store has to be opened in the graphical session (from the Dock, Colheita or
+  the session's polkit agent, so the store has to be opened in the graphical session (from the Dock, Apps or
   the menu), not over SSH. If the user cancels the password prompt, the store shows no error.
 - **Installed apps and updates:** `dpkg-query` and `apt list --upgradable`, without root. On startup it runs
   `pkcon refresh` in the background and rereads the updates.
@@ -65,11 +65,11 @@ sudo apt install python3-pyqt5 python3-yaml packagekit-tools appstream kde-cli-t
 
 ## Install
 ```bash
-sudo make install                 # /usr/local/bin/macbook-loja e o atalho da Feira
+sudo make install                 # /usr/local/bin/macbook-loja e o atalho da Loja
 sudo make install PREFIX=/usr     # ou em /usr
 sudo make uninstall
 ```
-(`make install` puts `macbook-loja` in `/usr/local/bin` together with the Feira launcher; `PREFIX=/usr` installs
+(`make install` puts `macbook-loja` in `/usr/local/bin` together with the Loja launcher; `PREFIX=/usr` installs
 under `/usr` instead.)
 
 Or as a package:
@@ -82,8 +82,8 @@ To make `appstream://` links open in the store:
 
 In Pomar OS, step `75-macos.sh` does all of this and also:
 - puts the store in the Dock, in place of Discover;
-- points the "Feira…" item of the pear menu to it;
-- hides Discover from Colheita.
+- points the "Loja…" item of the pear menu to it;
+- hides Discover from Apps.
 
 ## Development
 ```bash

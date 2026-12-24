@@ -1,14 +1,14 @@
 🇧🇷 Português · [🇺🇸 English](README.en.md)
 
-# Feira: loja de apps (macbook-loja)
+# Loja: loja de apps (macbook-loja)
 
 Loja de apps no estilo da loja do macOS, para Ubuntu 24.04 com KDE Plasma 5.
 Faz parte do [Pomar OS](../../../../README.md), mas funciona sozinha.
 
-![Feira: vitrine Descobrir](../../../../docs/imagens/feira.webp)
+![Loja: vitrine Descobrir](../../../../docs/imagens/loja.webp)
 
 ## O que faz
-| Na loja do Mac | Na Feira |
+| Na loja do Mac | Na Loja |
 |---|---|
 | Barra lateral com busca, Descobrir, Criar, Trabalhar, Jogar, Desenvolver, Categorias, Atualizações | Igual, com ícones na cor de destaque e o número de atualizações pendentes |
 | Vitrine com banners e listas | Banners em degradê (Krita, Kdenlive), "Apps essenciais" e uma lista por seção, com "Ver Tudo" |
@@ -37,7 +37,7 @@ catálogo AppStream do Ubuntu            PackageKit (pkcon)          dpkg / apt
 - **Catálogo:** lê os arquivos DEP-11 do apt, só os componentes `desktop-application` com pacote. A ordem é base, depois `-updates` e `-security`, e os mais novos sobrescrevem; backports e proposed ficam de fora. Os textos saem em pt_BR, depois pt, depois o original. Na primeira vez a leitura leva uns 10 s num i7 de 2011; depois vem de `~/.cache/macbook-loja/catalogo.json`, invalidado quando os arquivos do apt mudam.
 - **Ícones:** primeiro o tema de ícones do sistema (com MacTahoe, ficam no estilo do Mac), depois o ícone em cache do catálogo, e na página do app o ícone de 128 px baixado da internet.
 - **Capturas:** baixadas de `appstream.ubuntu.com` e guardadas em `~/.cache/macbook-loja/imagens/`.
-- **Instalação:** roda `pkcon install|remove|update --noninteractive --plain`, com `LANG=C`. O progresso sai das linhas `Status:` e `Percentage:`: baixar é 0–50%, instalar é 50–100%. A senha é pedida pelo agente do polkit da sessão. Por isso a loja precisa ser aberta na sessão gráfica (pela Dock, pela Colheita ou pelo menu), não por SSH. Se o usuário cancelar a senha, a loja não mostra erro.
+- **Instalação:** roda `pkcon install|remove|update --noninteractive --plain`, com `LANG=C`. O progresso sai das linhas `Status:` e `Percentage:`: baixar é 0–50%, instalar é 50–100%. A senha é pedida pelo agente do polkit da sessão. Por isso a loja precisa ser aberta na sessão gráfica (pela Dock, pelos Apps ou pelo menu), não por SSH. Se o usuário cancelar a senha, a loja não mostra erro.
 - **Instalados e atualizações:** `dpkg-query` e `apt list --upgradable`, sem root. Ao abrir, roda `pkcon refresh` em segundo plano e relê as atualizações.
 - **Remoção segura:** antes de remover, simula com `apt-get -s remove`. Recusa se a remoção levar um pacote protegido, como o Plasma, o KWin, o PackageKit ou o Python, ou mais de 15 pacotes.
 
@@ -52,7 +52,7 @@ sudo apt install python3-pyqt5 python3-yaml packagekit-tools appstream kde-cli-t
 
 ## Instalar
 ```bash
-sudo make install                 # /usr/local/bin/macbook-loja e o atalho da Feira
+sudo make install                 # /usr/local/bin/macbook-loja e o atalho da Loja
 sudo make install PREFIX=/usr     # ou em /usr
 sudo make uninstall
 ```
@@ -66,8 +66,8 @@ Para os links `appstream://` abrirem na loja:
 
 No Pomar OS, a etapa `75-macos.sh` faz tudo isso e também:
 - põe a loja na Dock, no lugar do Discover;
-- aponta o item "Feira…" do menu da pera para ela;
-- esconde o Discover da Colheita.
+- aponta o item "Loja…" do menu da pera para ela;
+- esconde o Discover dos Apps.
 
 ## Desenvolver
 ```bash

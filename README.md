@@ -1,12 +1,12 @@
 🇧🇷 Português · [🇺🇸 English](README.en.md)
 
-# Pomar Feira
+# Pomar Loja
 
 A loja de apps: vitrine, categorias, busca, página do app com capturas e Obter/Abrir/Atualizar, sobre o catálogo oficial do Ubuntu.
 
 Faz parte do **[Pomar OS](https://github.com/Pomar-OS/pomar-os)**, que dá o jeito do Mac a qualquer computador com Ubuntu 24.04, principalmente aos Macs antigos. O desenvolvimento acontece no `pomar-os`; este repositório é uma cópia sincronizada a cada versão, para quem quer estudar ou reaproveitar só este programa.
 
-![Feira](https://raw.githubusercontent.com/Pomar-OS/pomar-os/main/docs/imagens/feira.webp)
+![Loja](https://raw.githubusercontent.com/Pomar-OS/pomar-os/main/docs/imagens/loja.webp)
 
 ## O que faz
 
