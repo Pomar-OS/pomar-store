@@ -1,3 +1,5 @@
+🇧🇷 Português · [🇺🇸 English](README.en.md)
+
 # Feira: loja de apps (macbook-loja)
 
 Loja de apps no estilo da loja do macOS, para Ubuntu 24.04 com KDE Plasma 5.
@@ -63,7 +65,7 @@ Para os links `appstream://` abrirem na loja:
 `xdg-mime default macbook-loja.desktop x-scheme-handler/appstream`.
 
 No Pomar OS, a etapa `75-macos.sh` faz tudo isso e também:
-- põe a loja na dock, no lugar do Discover;
+- põe a loja na Dock, no lugar do Discover;
 - aponta o item "Feira…" do menu da pera para ela;
 - esconde o Discover da Colheita.
 
