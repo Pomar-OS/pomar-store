@@ -1420,7 +1420,22 @@ def main():
     # Fontes atualizadas em segundo plano (sem senha numa sessão local); depois relê as atualizações
     QTimer.singleShot(1500, lambda: QProcess.startDetached(PKCON, ['refresh']))
     QTimer.singleShot(45000, lambda: loja.recarregar_estado())
-    sys.exit(app.exec())
+    rc = app.exec()
+    sair(rc, loja.tarefas)
+
+
+def sair(rc, tarefas, espera=1.5):
+    """Fim do app. Uma Tarefa ainda rodando (catálogo, dpkg, apt) não pode ser destruída: o Qt aborta o processo
+    ("QThread: Destroyed while thread is still running", SIGABRT). Espera um pouco; se não acabar, sai direto,
+    sem a faxina do Python (o estado do app já foi gravado e o pkcon roda desacoplado)."""
+    fim = time.monotonic() + espera
+    for t in list(tarefas):
+        t.wait(max(0, int((fim - time.monotonic()) * 1000)))
+    if any(t.isRunning() for t in tarefas):
+        sys.stdout.flush()
+        sys.stderr.flush()
+        os._exit(rc)
+    sys.exit(rc)
 
 
 if __name__ == '__main__':
