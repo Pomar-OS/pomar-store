@@ -286,6 +286,28 @@ def main():
         assert abertos[-1:] == ['gimp'], 'Abrir não abriu o app'
 
     @caso
+    def progresso_e_selo_na_dock():
+        # barra de progresso no ícone da Loja enquanto instala (LauncherEntry pelo comum/dock_emblema.py)
+        if lj.dock_emblema is None:
+            return
+        os.environ['POMAR_DOCK_EMBLEMA_MUDO'] = '1'
+        lj.dock_emblema._ultimo.clear()
+        lj.dock_emblema.enviados.clear()
+        j = janela()
+        j.loja.ops.pedir('instalar', ['gimp'], 'gimp')
+        assert esperar(lambda: j.loja.ops.atual is None, 10), 'não terminou'
+        env = [p for a, p in lj.dock_emblema.enviados if a == 'macbook-loja']
+        assert any(p.get('progress-visible') for p in env), env
+        assert any(0 < p.get('progress', 0) < 1 for p in env), env
+        assert env[-1].get('progress-visible') is False or any(p.get('progress-visible') is False for p in env[-2:]), env
+        # selo: o número de atualizações
+        j.loja.atualizaveis = {}
+        lj.dock_emblema.contagem('macbook-loja', 0)
+        j.loja.recarregar_estado()
+        assert esperar(lambda: any('count' in p for a, p in lj.dock_emblema.enviados if a == 'macbook-loja'), 8), \
+            lj.dock_emblema.enviados
+
+    @caso
     def fila_de_varias_instalacoes():
         j = janela()
         LOG.write_text('')

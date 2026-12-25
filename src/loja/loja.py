@@ -21,6 +21,14 @@ try:
 except ImportError:
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'comum'))
     import marca
+try:
+    import dock_emblema               # comum/dock_emblema.py: selo e barra de progresso no ícone da Dock
+except ImportError:
+    try:
+        sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'comum'))
+        import dock_emblema
+    except ImportError:
+        dock_emblema = None
 from PyQt5 import sip
 from PyQt5.QtCore import (QEvent, QObject, QProcess, QProcessEnvironment, QRectF, QSize, QThread, QTimer, QUrl, Qt,
                           pyqtSignal)
@@ -39,6 +47,7 @@ CACHE = Path(os.environ.get('XDG_CACHE_HOME', str(Path.home() / '.cache'))) / 'm
 VERSAO_CACHE = 3
 IDIOMAS = ('pt_BR', 'pt', 'C')
 PKCON = os.environ.get('MACBOOK_LOJA_PKCON', 'pkcon')
+APP_DOCK = 'macbook-loja'  # o .desktop da Loja na Dock (selo de atualizações e barra de progresso)
 
 # Seções da barra lateral (como na App Store) e categorias do freedesktop que cada uma reúne
 SECOES = [
@@ -298,6 +307,7 @@ class Operacoes(QObject):
         self.proc = p
         p.start(PKCON, [verbo, '--noninteractive', '--plain'] + pacotes)
         self.mudou.emit(self.atual)
+        self.na_dock()
 
     def _ler(self):
         texto = bytes(self.proc.readAllStandardOutput()).decode('utf-8', 'replace')
@@ -317,6 +327,12 @@ class Operacoes(QObject):
                 novo = v // 2 if self.fase == 'baixar' else 50 + v // 2
                 self.pct = max(self.pct, min(novo, 99))
         self.mudou.emit(self.atual)
+        self.na_dock()
+
+    def na_dock(self):
+        """Barra de progresso no ícone da Loja na Dock enquanto instala, remove ou atualiza (como a App Store)."""
+        if dock_emblema is not None:
+            dock_emblema.progresso(APP_DOCK, self.pct / 100 if self.proc else None)
 
     def _fim(self, codigo, status):
         chave, acao = self.atual, self.acao
@@ -327,6 +343,7 @@ class Operacoes(QObject):
             msg = '\n'.join(linhas[-3:]) or self.saida.strip()[-400:]
         self.proc.deleteLater()
         self.proc, self.atual, self.acao = None, None, None
+        self.na_dock()
         self.terminou.emit(acao, chave, ok, msg)
         self.mudou.emit(chave)
         self._proxima()
@@ -454,6 +471,8 @@ class Loja(QObject):
             if r[1] is not None:
                 self.atualizaveis = {p: (v1, v2) for p, v1, v2 in r[1]}
                 self.atualizacoes_lidas = True
+                if dock_emblema is not None:      # selo com o número de atualizações, como a App Store
+                    dock_emblema.contagem(APP_DOCK, len(self.atualizaveis))
             self.mudou.emit()
         self.em_segundo_plano(ler, fim)
 
